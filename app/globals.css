@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f5f6f2;
+  --foreground: #1b231f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.input {
+  @apply w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 outline-none transition-colors focus:border-emerald-600;
+}
+
+.btn-opcion {
+  @apply w-full rounded-md border border-neutral-300 px-3 py-2.5 text-sm font-medium text-neutral-700 transition-colors hover:border-emerald-600 hover:bg-emerald-50;
+}
