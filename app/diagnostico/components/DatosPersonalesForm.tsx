@@ -43,8 +43,8 @@ export function DatosPersonalesForm({
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-xl font-semibold">Datos personales</h2>
-        <p className="text-sm text-neutral-600">Cuéntanos un poco sobre ti para personalizar tu experiencia.</p>
+        <h2 className="step-title">Datos personales</h2>
+        <p className="step-subtitle">Cuéntanos un poco sobre ti para personalizar tu experiencia.</p>
       </div>
 
       <Campo label="Nombre completo">
@@ -104,10 +104,10 @@ export function DatosPersonalesForm({
             <button
               key={s}
               type="button"
-              className={`flex-1 rounded-md border px-3 py-2 text-sm transition-colors ${
+              className={`flex-1 rounded-lg border px-3 py-2.5 text-sm font-medium transition-all ${
                 datos.sexoBiologico === s
-                  ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
-                  : 'border-neutral-300 text-neutral-700'
+                  ? 'border-brand-500 bg-brand-50 text-brand-700 shadow-sm'
+                  : 'border-line text-foreground-soft hover:border-brand-200'
               }`}
               onClick={() => actualizar('sexoBiologico', s)}
             >
@@ -120,7 +120,7 @@ export function DatosPersonalesForm({
       <button
         type="button"
         disabled={!esValido}
-        className="mt-2 w-full rounded-md bg-emerald-700 px-4 py-2.5 text-sm font-medium text-white transition-opacity disabled:opacity-40"
+        className="btn-primary mt-2"
         onClick={() => esValido && onContinuar(datos)}
       >
         Continuar

@@ -3,9 +3,9 @@
 import { calcularMetaGrasa } from '@/lib/diagnostico/metas';
 import type { NivelMeta } from '@/lib/diagnostico/tipos';
 
-const NIVELES: { id: NivelMeta; label: string }[] = [
+const NIVELES: { id: NivelMeta; label: string; recomendada?: boolean }[] = [
   { id: 'conservadora', label: 'Meta conservadora' },
-  { id: 'moderada', label: 'Meta moderada (recomendada)' },
+  { id: 'moderada', label: 'Meta moderada', recomendada: true },
   { id: 'maxima', label: 'Meta máxima' },
 ];
 
@@ -21,8 +21,8 @@ export function MetaGrasaStep({
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-xl font-semibold">Escoge tu meta de pérdida de grasa</h2>
-        <p className="text-sm text-neutral-600">
+        <h2 className="step-title">Escoge tu meta de pérdida de grasa</h2>
+        <p className="step-subtitle">
           Esta es una estimación promedio. La cantidad puede variar según tu genética, nivel de entrenamiento,
           alimentación y descanso.
         </p>
@@ -35,14 +35,19 @@ export function MetaGrasaStep({
             <button
               key={n.id}
               type="button"
-              className="rounded-md border border-neutral-300 p-3 text-left text-sm hover:border-emerald-600 hover:bg-emerald-50"
+              className="btn-opcion flex items-center justify-between gap-3"
               onClick={() => onContinuar(n.id)}
             >
-              <p className="font-semibold">{n.label}</p>
-              <p className="text-neutral-600">
-                Bajar ~{meta.kgAPerder.toFixed(1)} kg de grasa → {meta.grasaCorporalObjetivoPct.toFixed(1)}% de
-                grasa corporal
-              </p>
+              <div>
+                <span className="flex items-center gap-2 font-semibold text-foreground">
+                  {n.label}
+                  {n.recomendada && <span className="badge-recomendada">Recomendada</span>}
+                </span>
+                <p className="mt-0.5 text-sm text-foreground-soft">
+                  Bajar ~{meta.kgAPerder.toFixed(1)} kg de grasa → {meta.grasaCorporalObjetivoPct.toFixed(1)}% de
+                  grasa corporal
+                </p>
+              </div>
             </button>
           );
         })}

@@ -53,8 +53,8 @@ export function RelacionComidaStep({ onCompletar }: { onCompletar: (r: Resultado
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-xl font-semibold">Relación con la comida</h2>
-        <p className="text-xs text-neutral-500">
+        <h2 className="step-title">Relación con la comida</h2>
+        <p className="step-subtitle">
           Esta información es confidencial y nos ayuda a cuidar tu bienestar durante el proceso. No hay respuestas
           correctas o incorrectas.
         </p>
@@ -74,7 +74,7 @@ export function RelacionComidaStep({ onCompletar }: { onCompletar: (r: Resultado
                 }}
               >
                 <span className="block">{o.label}</span>
-                <span className="block text-xs font-normal text-neutral-500">{o.ayuda}</span>
+                <span className="block text-xs font-normal text-foreground-soft">{o.ayuda}</span>
               </button>
             ))}
           </div>
@@ -84,7 +84,7 @@ export function RelacionComidaStep({ onCompletar }: { onCompletar: (r: Resultado
       {paso === 2 && (
         <>
           <p className="font-medium">¿Has tenido episodios de comer en exceso sin hambre física?</p>
-          <p className="text-xs text-neutral-500">Momentos donde sientes que pierdes el control sobre lo que comes</p>
+          <p className="text-xs text-foreground-soft">Momentos donde sientes que pierdes el control sobre lo que comes</p>
           <div className="flex flex-col gap-2">
             {OPCIONES_ATRACONES.map((o) => (
               <button
@@ -123,29 +123,29 @@ function Paso3Conductas({
   return (
     <>
       <p className="font-medium">¿Has utilizado alguna de estas conductas?</p>
-      <p className="text-xs text-neutral-500">Puedes seleccionar más de una opción</p>
+      <p className="text-xs text-foreground-soft">Puedes seleccionar más de una opción</p>
       <div className="flex flex-col gap-2">
         {OPCIONES_CONDUCTAS.map((o) => (
           <label
             key={o.id}
-            className={`flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm ${
-              conductas.includes(o.id) ? 'border-emerald-600 bg-emerald-50' : 'border-neutral-300'
+            className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2.5 text-sm transition-colors ${
+              conductas.includes(o.id) ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-line hover:border-brand-200'
             }`}
           >
-            <input type="checkbox" checked={conductas.includes(o.id)} onChange={() => alternar(o.id)} />
+            <input
+              type="checkbox"
+              className="accent-[var(--color-brand-500)]"
+              checked={conductas.includes(o.id)}
+              onChange={() => alternar(o.id)}
+            />
             {o.label}
           </label>
         ))}
-        <button type="button" className="btn-opcion" onClick={() => onFinalizar([])}>
+        <button type="button" className="btn-opcion text-center" onClick={() => onFinalizar([])}>
           Ninguna
         </button>
       </div>
-      <button
-        type="button"
-        disabled={conductas.length === 0}
-        className="w-full rounded-md bg-emerald-700 px-4 py-2.5 text-sm font-medium text-white disabled:opacity-40"
-        onClick={() => onFinalizar(conductas)}
-      >
+      <button type="button" disabled={conductas.length === 0} className="btn-primary" onClick={() => onFinalizar(conductas)}>
         Continuar
       </button>
     </>

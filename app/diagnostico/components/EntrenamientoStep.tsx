@@ -34,8 +34,8 @@ export function EntrenamientoStep({ onCompletar }: { onCompletar: (r: Respuestas
     return (
       <div className="space-y-4">
         <div>
-          <h2 className="text-xl font-semibold">Entrenamiento</h2>
-          <p className="text-sm text-neutral-600">Esto define cuánta energía necesita tu plan.</p>
+          <h2 className="step-title">Entrenamiento</h2>
+          <p className="step-subtitle">Esto define cuánta energía necesita tu plan.</p>
         </div>
         <p className="font-medium">¿Con qué frecuencia vas a entrenar? (días por semana)</p>
         <div className="grid grid-cols-4 gap-2">
@@ -43,7 +43,7 @@ export function EntrenamientoStep({ onCompletar }: { onCompletar: (r: Respuestas
             <button
               key={n}
               type="button"
-              className="rounded-md border border-neutral-300 px-2 py-2.5 text-sm hover:border-emerald-600 hover:bg-emerald-50"
+              className="rounded-lg border border-line px-2 py-2.5 text-sm font-medium text-foreground transition-all hover:-translate-y-0.5 hover:border-brand-500 hover:bg-brand-50 hover:text-brand-700 hover:shadow-sm"
               onClick={() => {
                 setDiasEntrenoPorSemana(n);
                 if (n === 0) {
@@ -77,7 +77,7 @@ export function EntrenamientoStep({ onCompletar }: { onCompletar: (r: Respuestas
         <button
           type="button"
           disabled={!horaEntrenar}
-          className="w-full rounded-md bg-emerald-700 px-4 py-2.5 text-sm font-medium text-white disabled:opacity-40"
+          className="btn-primary"
           onClick={() => setSubEtapa('duracion')}
         >
           Continuar
@@ -91,7 +91,7 @@ export function EntrenamientoStep({ onCompletar }: { onCompletar: (r: Respuestas
       <div className="space-y-4">
         <Encabezado />
         <p className="font-medium">Duración típica de cada sesión</p>
-        <p className="text-xs text-neutral-500">Esto nos ayuda a calcular mejor tu gasto calórico.</p>
+        <p className="text-xs text-foreground-soft">Esto nos ayuda a calcular mejor tu gasto calórico.</p>
         <div className="flex flex-col gap-2">
           {OPCIONES_DURACION.map((o) => (
             <button
@@ -115,7 +115,7 @@ export function EntrenamientoStep({ onCompletar }: { onCompletar: (r: Respuestas
     <div className="space-y-4">
       <Encabezado />
       <p className="font-medium">¿Qué intensidad va a tener?</p>
-      <p className="text-xs text-neutral-500">Elegí lo que mejor describe el esfuerzo típico.</p>
+      <p className="text-xs text-foreground-soft">Elegí lo que mejor describe el esfuerzo típico.</p>
       <div className="flex flex-col gap-2">
         {OPCIONES_INTENSIDAD.map((o) => (
           <button
@@ -132,7 +132,7 @@ export function EntrenamientoStep({ onCompletar }: { onCompletar: (r: Respuestas
             }
           >
             <span className="block">{o.label}</span>
-            <span className="block text-xs font-normal text-neutral-500">{o.ayuda}</span>
+            <span className="block text-xs font-normal text-foreground-soft">{o.ayuda}</span>
           </button>
         ))}
       </div>
@@ -143,7 +143,7 @@ export function EntrenamientoStep({ onCompletar }: { onCompletar: (r: Respuestas
 function Encabezado() {
   return (
     <div>
-      <h2 className="text-xl font-semibold">Entrenamiento</h2>
+      <h2 className="step-title">Entrenamiento</h2>
     </div>
   );
 }

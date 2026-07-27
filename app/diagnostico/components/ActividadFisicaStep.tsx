@@ -40,7 +40,7 @@ export function ActividadFisicaStep({ onContinuar }: { onContinuar: (r: Respuest
               }}
             >
               <span className="block">{o.label}</span>
-              <span className="block text-xs font-normal text-neutral-500">{o.ayuda}</span>
+              <span className="block text-xs font-normal text-foreground-soft">{o.ayuda}</span>
             </button>
           ))}
         </div>
@@ -52,7 +52,7 @@ export function ActividadFisicaStep({ onContinuar }: { onContinuar: (r: Respuest
     <div className="space-y-4">
       <Encabezado sub="Paso 2 de 2" />
       <p className="font-medium">Durante la mayor parte del día, tu actividad habitual es:</p>
-      <p className="text-xs text-neutral-500">Esto es independiente del ejercicio que hagas</p>
+      <p className="text-xs text-foreground-soft">Esto es independiente del ejercicio que hagas</p>
       <div className="flex flex-col gap-2">
         {OPCIONES_NEAT.map((o) => (
           <button
@@ -61,7 +61,7 @@ export function ActividadFisicaStep({ onContinuar }: { onContinuar: (r: Respuest
             onClick={() => onContinuar({ ejercicioEstructurado: ejercicioEstructurado!, neat: o.id })}
           >
             <span className="block">{o.label}</span>
-            <span className="block text-xs font-normal text-neutral-500">{o.ayuda}</span>
+            <span className="block text-xs font-normal text-foreground-soft">{o.ayuda}</span>
           </button>
         ))}
       </div>
@@ -72,8 +72,8 @@ export function ActividadFisicaStep({ onContinuar }: { onContinuar: (r: Respuest
 function Encabezado({ sub }: { sub: string }) {
   return (
     <div>
-      <h2 className="text-xl font-semibold">Actividad física</h2>
-      <p className="text-xs font-medium uppercase tracking-wide text-emerald-700">{sub}</p>
+      <h2 className="step-title">Actividad física</h2>
+      <p className="eyebrow mt-1">{sub}</p>
     </div>
   );
 }

@@ -1,13 +1,46 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f5f6f2;
-  --foreground: #1b231f;
+  --background: #fbf9f6;
+  --foreground: #1c1917;
+  --foreground-soft: #6b6259;
+  --line: #e7e1d8;
+  --surface: #ffffff;
+
+  --color-brand-50: #fdeee7;
+  --color-brand-100: #fbdcce;
+  --color-brand-200: #f5b79c;
+  --color-brand-500: #e8542c;
+  --color-brand-600: #cb431e;
+  --color-brand-700: #9e3318;
+
+  --color-gold-50: #faf1de;
+  --color-gold-100: #f5e6c8;
+  --color-gold-500: #c88a1e;
+  --color-gold-700: #86590f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-foreground-soft: var(--foreground-soft);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+
+  --color-brand-50: var(--color-brand-50);
+  --color-brand-100: var(--color-brand-100);
+  --color-brand-200: var(--color-brand-200);
+  --color-brand-500: var(--color-brand-500);
+  --color-brand-600: var(--color-brand-600);
+  --color-brand-700: var(--color-brand-700);
+
+  --color-gold-50: var(--color-gold-50);
+  --color-gold-100: var(--color-gold-100);
+  --color-gold-500: var(--color-gold-500);
+  --color-gold-700: var(--color-gold-700);
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-manrope);
 }
 
 body {
@@ -15,10 +48,69 @@ body {
   color: var(--foreground);
 }
 
+::selection {
+  background: var(--color-brand-100);
+  color: var(--color-brand-700);
+}
+
+/* --- Componentes reutilizables del wizard --- */
+
+.step-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--foreground);
+}
+
+.step-subtitle {
+  color: var(--color-foreground-soft);
+  font-size: 0.9rem;
+  margin-top: 0.35rem;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brand-600);
+}
+
 .input {
-  @apply w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 outline-none transition-colors focus:border-emerald-600;
+  @apply w-full rounded-lg border border-[var(--color-line)] bg-white px-3.5 py-2.5 text-[0.95rem] text-[var(--foreground)] outline-none transition-colors placeholder:text-neutral-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100;
 }
 
 .btn-opcion {
-  @apply w-full rounded-md border border-neutral-300 px-3 py-2.5 text-sm font-medium text-neutral-700 transition-colors hover:border-emerald-600 hover:bg-emerald-50;
+  @apply w-full rounded-xl border border-[var(--color-line)] bg-white px-4 py-3 text-left text-[0.95rem] font-medium text-[var(--foreground)] shadow-sm transition-all hover:-translate-y-0.5 hover:border-brand-500 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-200 active:translate-y-0;
+}
+
+.btn-opcion-seleccionada {
+  @apply border-brand-500 bg-brand-50 text-brand-700 shadow-md;
+}
+
+.btn-primary {
+  @apply w-full rounded-xl bg-brand-500 px-4 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-brand-600 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-200 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-neutral-300 disabled:text-neutral-500 disabled:shadow-none;
+}
+
+.card {
+  @apply rounded-2xl border border-[var(--color-line)] bg-[var(--surface)] shadow-xl shadow-neutral-900/[0.06];
+}
+
+.callout-info {
+  @apply rounded-xl border border-gold-100 bg-gold-50 p-3.5 text-xs leading-relaxed text-[var(--foreground-soft)];
+}
+
+.callout-info strong {
+  color: var(--color-gold-700);
+}
+
+.callout-warn {
+  @apply rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900;
+}
+
+.badge-recomendada {
+  @apply inline-flex items-center rounded-full bg-gold-100 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wide text-gold-700;
 }

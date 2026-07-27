@@ -71,10 +71,15 @@ export default function DiagnosticoPage() {
   }
 
   return (
-    <main className="mx-auto max-w-xl px-4 py-10">
+    <main className="mx-auto max-w-xl px-4 py-10 sm:py-14">
+      <div className="mb-8 flex items-center justify-center gap-2">
+        <span className="h-2 w-2 rounded-full bg-brand-500" />
+        <span className="font-display text-lg font-semibold tracking-tight text-foreground">Metabólico</span>
+      </div>
+
       <ProgressBar pasoActual={Math.min(pasoIndex + 1, pasos.length)} totalPasos={pasos.length} />
 
-      <div className="mt-8 rounded-lg border border-neutral-200 bg-white/60 p-6 shadow-sm">
+      <div className="card mt-6 p-6 sm:p-8">
         {terminado && <PlanGenerado respuestas={respuestas} />}
 
         {paso?.tipo === 'datos-personales' && (

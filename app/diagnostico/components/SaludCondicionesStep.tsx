@@ -88,10 +88,10 @@ export function SaludCondicionesStep({
         <Encabezado />
         <p className="font-medium">¿Tienes alguna enfermedad o condición médica diagnosticada?</p>
         <div className="flex gap-2">
-          <button className="btn-opcion" onClick={() => setSubEtapa('checklist')}>
+          <button className="btn-opcion flex-1 text-center" onClick={() => setSubEtapa('checklist')}>
             Sí
           </button>
-          <button className="btn-opcion" onClick={() => iniciarSeguimiento([])}>
+          <button className="btn-opcion flex-1 text-center" onClick={() => iniciarSeguimiento([])}>
             No
           </button>
         </div>
@@ -110,12 +110,13 @@ export function SaludCondicionesStep({
             return (
               <label
                 key={c.id}
-                className={`flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm ${
-                  marcada ? 'border-emerald-600 bg-emerald-50' : 'border-neutral-200'
+                className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2.5 text-sm transition-colors ${
+                  marcada ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-line hover:border-brand-200'
                 }`}
               >
                 <input
                   type="checkbox"
+                  className="accent-[var(--color-brand-500)]"
                   checked={marcada}
                   onChange={(e) => {
                     setCondicionesSeleccionadas((prev) =>
@@ -131,7 +132,7 @@ export function SaludCondicionesStep({
         <button
           type="button"
           disabled={condicionesSeleccionadas.length === 0}
-          className="w-full rounded-md bg-emerald-700 px-4 py-2.5 text-sm font-medium text-white disabled:opacity-40"
+          className="btn-primary"
           onClick={() => iniciarSeguimiento(condicionesSeleccionadas)}
         >
           Continuar
@@ -145,7 +146,7 @@ export function SaludCondicionesStep({
     return (
       <div className="space-y-4">
         <Encabezado />
-        <p className="text-xs font-medium uppercase tracking-wide text-emerald-700">
+        <p className="eyebrow">
           Pregunta {indicePregunta + 1} de {preguntasPendientes.length}
         </p>
         <p className="font-medium">{pregunta.texto}</p>
@@ -182,8 +183,8 @@ export function SaludCondicionesStep({
 function Encabezado() {
   return (
     <div>
-      <h2 className="text-xl font-semibold">Salud y condiciones</h2>
-      <p className="text-sm text-neutral-600">Esta información nos ayuda a personalizar tu plan de forma segura.</p>
+      <h2 className="step-title">Salud y condiciones</h2>
+      <p className="step-subtitle">Esta información nos ayuda a personalizar tu plan de forma segura.</p>
     </div>
   );
 }
@@ -201,7 +202,7 @@ function TextoLibre({ onEnviar }: { onEnviar: (valor: string) => void }) {
       <button
         type="button"
         disabled={!valor.trim()}
-        className="w-full rounded-md bg-emerald-700 px-4 py-2.5 text-sm font-medium text-white disabled:opacity-40"
+        className="btn-primary"
         onClick={() => onEnviar(valor.trim())}
       >
         Continuar
